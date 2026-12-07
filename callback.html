@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Signed in · Mind Archive Stats</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <span class="tab">SIGN-IN</span>
+  <h1>Almost done</h1>
+  <p>Copy this whole address from the browser bar and paste it back into the Claude chat. Nothing is stored on this page.</p>
+  <p id="state" class="lede"></p>
+</main>
+<script>
+  var q = new URLSearchParams(location.search);
+  document.getElementById("state").textContent =
+    q.get("code") ? "Sign-in code received." : (q.get("error") ? "TikTok said: " + q.get("error") : "No code in this address.");
+</script>
+</body>
+</html>
